@@ -1,0 +1,2 @@
+### Send GET request for scheduled
+GET localhost:8080/run

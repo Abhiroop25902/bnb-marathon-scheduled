@@ -1,0 +1,20 @@
+{
+  "name": "bnb-marathon-scheduled",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@genkit-ai/google-genai": "^1.24.0",
+    "express": "^5.1.0",
+    "firebase-admin": "^13.6.0",
+    "genkit": "^1.24.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.5",
+    "typescript": "^5.5.3"
+  },
+  "private": true
+}
