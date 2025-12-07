@@ -14,7 +14,10 @@ export const UserSchema = z.object({
     }).describe('User onboarding information'),
     preference: z.object({
         proteinTarget_g: z.number().describe('The protein target per day of the user'),
-        sensitivities: z.array(z.string()).describe('The sensitivities of the user'),
+        sensitivities: z.array(z.object({
+            ingredient: z.string().describe('Ingredient'),
+            isSensitive: z.boolean().describe('true if sensitive to this ingredient, else false'),
+        })).describe('The sensitivities of the user'),
         vegetarian: z.boolean().describe('true if the user is vegetarian'),
     }),
 });

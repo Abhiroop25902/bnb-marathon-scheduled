@@ -3,7 +3,7 @@ import {genkit, z} from "genkit";
 import {googleAI} from "@genkit-ai/google-genai";
 
 type paramType = {
-    currSensitivities: Array<string>
+    currSensitivities: z.infer<typeof UserSchema.shape.preference.shape.sensitivities>
     prevDayLogs: Array<z.infer<typeof LogSchema>>
 }
 
@@ -27,13 +27,18 @@ export async function generateUpdatedSensitivities({currSensitivities, prevDayLo
         outputSchema: z.array(LogSchema).describe('The array of logs where every element is an independent food log')
     }, async () => prevDayLogs)
 
-    const response = await ai.generate({
-        system: "You are a doctor specializing in helping make lives of women suffering from PCOD better. You have access to current sensitivities of a women along with her last's days observation of different types of food. You task is to analyse the new meal log observations and update the sensitivities of the women. The result of updated sensitivities should be provided as an array of strings",
-        prompt: "What are the updated sensitivities?",
-        tools: [getCurrSensitivitiesTool, getPrevDayLogs]
+    const {output} = await ai.generate({
+        tools: [getCurrSensitivitiesTool, getPrevDayLogs],
+        output: {schema: UserSchema.shape.preference.shape.sensitivities},
+        system: `You are a doctor specializing in helping make lives of women suffering from PCOD better. 
+                You have access to current sensitivities of a women along with her last's days observation of different types of food. 
+                Your task is to analyse the new meal log observations and update the sensitivities of the women. 
+                Make sure to only add the most probable raw ingredient of the dish to maintain the fine-grained sensitivity list.
+                For iterative approach, only append one raw ingredient sensitivity.
+                There can be cases where no bad observation is logged, despite the dish having a sensitive ingredient, this means that the previous predictions were wrong, and you have to update the sensitivity list accordingly
+                You are not allowed to delete any instance from the array, you can add new objects and edit existing objects (in case of prev wrong prediction case)`,
+        prompt: "What are the updated sensitivities?"
     })
 
-    console.log(response);
-
-
+    console.log(output);
 }
