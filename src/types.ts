@@ -1,15 +1,15 @@
-import {firestore} from "firebase-admin";
 import {z} from 'genkit';
+import {Timestamp} from "firebase-admin/firestore";
 
 export const UserSchema = z.object({
     id: z.string().describe("the id of the user"),
     cycle: z.object({
         cycleLength: z.number().describe('The cycle length of period'),
-        lastPeriodStart: z.instanceof(firestore.Timestamp).describe('the date when last period started'),
+        lastPeriodStart: z.instanceof(Timestamp).describe('the date when last period started'),
     }).describe('period cycle information'),
     onboarding: z.object({
         completed: z.boolean().describe('true if user onboarding is completed, else false'),
-        completedAt: z.instanceof(firestore.Timestamp).describe('the timestamp when the onboarding is completed'),
+        completedAt: z.instanceof(Timestamp).describe('the timestamp when the onboarding is completed'),
         version: z.string().describe('The version of the onboarding UI'),
     }).describe('User onboarding information'),
     preference: z.object({
@@ -21,7 +21,7 @@ export const UserSchema = z.object({
 
 export const LogSchema = z.object({
     id: z.string().describe("the id of the food log"),
-    createdAt: z.instanceof(firestore.Timestamp).describe('the timestamp when the foodLog is created'),
+    createdAt: z.instanceof(Timestamp).describe('the timestamp when the foodLog is created'),
     detectedFoods: z.array(z.string()).optional().describe('All the detected food items from the img'),
     estimatedMacros: z.object({
         carbs_g: z.number().describe('The carbs in gram approximated from the img'),
