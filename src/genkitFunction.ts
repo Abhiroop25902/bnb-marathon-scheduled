@@ -40,5 +40,5 @@ export async function generateUpdatedSensitivities({currSensitivities, prevDayLo
         prompt: "What are the updated sensitivities?"
     })
 
-    console.log(output);
+    return output;
 }
